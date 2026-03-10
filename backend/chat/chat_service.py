@@ -2,17 +2,23 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Tuple
 
+import chromadb
 import ollama
 
 from app.utils.gemini_context import get_gemini_context
-from app.rag import query_kb as rag_module
 from backend.chat.memory import add_message, get_memory
 from backend.database.users_db import get_user_by_id
 
 
 def _retrieve_context(question: str, top_k: int = 5) -> Tuple[List[str], List[dict], float]:
-    # Reuse existing Chroma collection from the RAG pipeline
-    collection = rag_module.collection
+    # Reuse the existing KB storage location ("kb/") and collection name ("tax_kb"),
+    # but avoid importing `app.rag.query_kb` at startup because it hard-fails if the
+    # collection hasn't been created yet.
+    client = chromadb.PersistentClient(path="kb")
+    try:
+        collection = client.get_collection("tax_kb")
+    except Exception:
+        collection = client.get_or_create_collection("tax_kb")
 
     query_embedding = ollama.embeddings(
         model="nomic-embed-text",
