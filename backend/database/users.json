@@ -1,4 +1,17 @@
 {
-  "users": []
+  "users": [
+    {
+      "user_id": "b8337fdc-3650-4512-ba44-f63c5d827951",
+      "name": "Navya",
+      "email": "navya@gmail.com",
+      "password": "12345678",
+      "income": 1200000,
+      "employment_type": "salaried",
+      "tax_regime": "new",
+      "80C_used": 95000,
+      "80D_used": 25000,
+      "NPS_used": 0,
+      "rent_paid": 84000
+    }
+  ]
 }
-
